@@ -1,0 +1,6 @@
+#!/Users/aryan/Desktop/IIT-101060-Aryan/Day01/venv1/bin/python
+import sys
+from charset_normalizer.cli import cli_detect
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(cli_detect())
