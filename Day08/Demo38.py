@@ -2,8 +2,10 @@
 from pathlib import Path
 from langchain_docling.loader import DoclingLoader
 from langchain_docling.loader import ExportType
+from dotenv import load_dotenv
+load_dotenv()
  
-folder_path = r"D:\Nilesh\Internship\IIT-10\GenAI\private\fake-resumes"
+folder_path = "/Users/aryan/Desktop/IIT-101060-Aryan/fake-resumes 2"
 folder = Path(folder_path)
 pdf_paths = [str(path) for path in folder.glob("*.pdf")]
 
