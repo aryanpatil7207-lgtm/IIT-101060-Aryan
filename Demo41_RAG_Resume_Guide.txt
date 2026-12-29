@@ -1,0 +1,131 @@
+Demo41.py - Resume RAG Application
+=================================
+
+Problem
+-------
+The original code used:
+    model="google_genai:gemini-2.5-flash"
+
+Google returned a 404 NOT_FOUND error saying this model is unavailable to
+new users and recommending:
+    gemini-3.5-flash-lite
+
+Fix
+---
+1. Change the chat model to:
+       model="google_genai:gemini-3.5-flash-lite"
+
+2. Pass the query embedding to ChromaDB using the named argument:
+       results = collection.query(
+           query_embeddings=[question_emb_vector],
+           n_results=3
+       )
+
+Corrected Demo41.py
+-------------------
+import os
+from dotenv import load_dotenv
+from langchain.embeddings import init_embeddings
+from langchain.chat_models import init_chat_model
+import chromadb
+
+load_dotenv()
+
+# Initialize the chat model
+llm = init_chat_model(
+    model="google_genai:gemini-3.5-flash-lite",
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
+# Initialize the embedding model
+emb_model = init_embeddings(
+    model="google_genai:gemini-embedding-2",
+    api_key=os.getenv("GEMINI_API_KEY")
+)
+
+# Connect to the persistent ChromaDB database
+VECDB_PATH = "./knowledge_base"
+db = chromadb.PersistentClient(path=VECDB_PATH)
+
+VECDB_COLLECTION = "resumes"
+collection = db.get_or_create_collection(name=VECDB_COLLECTION)
+
+while True:
+    question = input("Enter your query/job description: ")
+
+    if question.lower() == "exit":
+        break
+
+    # Convert the job description into an embedding vector
+    question_emb_vector = emb_model.embed_query(question)
+
+    # Retrieve the three most relevant resumes
+    results = collection.query(
+        query_embeddings=[question_emb_vector],
+        n_results=3
+    )
+
+    # Prepare candidate details for the LLM
+    candidates = ""
+
+    for i in range(len(results["ids"][0])):
+        candidates += f"""
+Resume ID: {results["ids"][0][i]}
+Resume Details: {results["documents"][0][i]}
+"""
+
+    prompt = f"""
+You are an HR expert in Information Technology.
+
+Select suitable candidates based on the job description and the
+provided resume information.
+
+For each candidate, provide:
+1. Resume ID or candidate name.
+2. Relevant technical skills.
+3. Relevant experience, if stated in the resume.
+4. Why the candidate may be suitable.
+
+Use only the supplied resume information. Do not invent qualifications.
+
+Job Description:
+{question}
+
+Available Resumes:
+{candidates}
+"""
+
+    answer = llm.invoke(prompt)
+
+    print("\nBest Candidates:")
+    print(answer.content)
+    print("-" * 50)
+
+
+How the application works
+-------------------------
+1. HR enters a job description.
+2. Gemini Embeddings converts the query into a numerical vector.
+3. ChromaDB searches for the three most similar resume vectors.
+4. The retrieved resume details are added to the prompt.
+5. Gemini generates a candidate analysis based on the retrieved resumes.
+
+Important concepts
+------------------
+- LLM: A language model that understands prompts and generates responses.
+- Embedding: A numerical representation of text that captures semantic meaning.
+- Vector database: A database that stores and searches numerical vectors.
+- ChromaDB: The vector database used in this project.
+- Similarity search: Finds stored vectors that are closest to the query vector.
+- RAG: Retrieval-Augmented Generation; retrieves relevant information and
+  supplies it to an LLM to help generate a grounded answer.
+
+Notes
+-----
+- Keep GEMINI_API_KEY in your .env file. Do not share or commit the key.
+- Run the script from the project root so ./knowledge_base points to the
+  expected ChromaDB folder.
+- The chat model change does not require rebuilding the existing vector
+  database, provided the embedding model and vector dimensions remain the same.
+- The top three results are similarity matches, not guaranteed hiring rankings.
+  Review candidates fairly and verify their qualifications.
