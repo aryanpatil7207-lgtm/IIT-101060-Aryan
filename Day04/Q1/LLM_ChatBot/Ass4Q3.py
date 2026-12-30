@@ -8,11 +8,10 @@ load_dotenv()
 
 st.set_page_config(
     page_title="LLM Chatbot",
-    page_icon="🤖",
     layout="wide"
 )
 
-st.title("🤖 LLM Chatbot")
+st.title("LLM Chatbot")
 st.write("Chat with AI using Groq or Ollama.")
 
 st.sidebar.title("Settings")

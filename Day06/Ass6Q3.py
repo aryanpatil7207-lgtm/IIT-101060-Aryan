@@ -7,7 +7,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Weather App",
-    page_icon="🌤️",
     layout="centered"
 )
 

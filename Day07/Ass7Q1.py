@@ -10,7 +10,7 @@ load_dotenv()
 
 students = {
     "101": {
-        "name": "Rahul",
+        "name": "Aryan",
         "department": "CSE",
         "year": "TY",
         "marks": {
@@ -22,7 +22,7 @@ students = {
         }
     },
     "102": {
-        "name": "Priya",
+        "name": "pratik",
         "department": "CSE",
         "year": "TY",
         "marks": {
@@ -34,7 +34,7 @@ students = {
         }
     },
     "103": {
-        "name": "Amit",
+        "name": "Teerth",
         "department": "IT",
         "year": "TY",
         "marks": {

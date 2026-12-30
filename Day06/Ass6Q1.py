@@ -7,14 +7,13 @@ load_dotenv()
 
 st.set_page_config(
     page_title="AI Chatbot",
-    page_icon="🤖",
     layout="wide"
 )
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-st.sidebar.title("🤖 AI Chatbot Settings")
+st.sidebar.title(" AI Chatbot Settings")
 
 provider = st.sidebar.selectbox(
     "Select LLM Provider",

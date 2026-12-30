@@ -135,4 +135,4 @@ if groq_time is not None and ollama_time is not None:
     else:
         print("Both have almost the same response time.")
 
-print("\nComparison completed!")
+print("\nComparison completed")

@@ -8,7 +8,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="Text File AI Assistant",
-    page_icon="📄",
     layout="centered"
 )
 

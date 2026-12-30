@@ -9,7 +9,6 @@ load_dotenv()
 
 st.set_page_config(
     page_title="CSV Chat with AI",
-    page_icon="📊",
     layout="wide"
 )
 
